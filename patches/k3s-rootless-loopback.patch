@@ -1,0 +1,11 @@
+diff --git a/pkg/rootlessports/controller.go b/pkg/rootlessports/controller.go
+--- a/pkg/rootlessports/controller.go
++++ b/pkg/rootlessports/controller.go
+@@ -101,6 +101,7 @@ func (h *handler) serviceChanged(key string, svc *v1.Service) (*v1.Service, error) {
+ 
+ 			status, err := h.rootlessClient.PortManager().AddPort(h.ctx, port.Spec{
+ 				Proto:      proto,
++				ParentIP:   "127.0.0.1",
+ 				ParentPort: bindPort,
+ 				ChildPort:  childBindPort,
+ 			})
